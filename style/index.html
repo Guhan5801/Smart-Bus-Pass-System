@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Erode Smart Bus Pass System - TNSTC Official Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-bus" aria-hidden="true"></i>
+                <div class="logo-text">
+                    <h1>
+                        Erode Smart Bus Pass System
+                        <span class="tamil">ஈரோடு ஸ்மார்ட் பஸ் பாஸ்</span>
+                    </h1>
+                    <p>Erode District - TNSTC Official Portal</p>
+                </div>
+            </div>
+
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en" aria-label="Switch to English">EN</button>
+                <button class="lang-btn" data-lang="ta" aria-label="Switch to Tamil">தமிழ்</button>
+            </div>
+
+            <div id="backendStatus" class="backend-status local" aria-live="polite">
+                <i class="fas fa-circle"></i>
+                <span>Local Mode</span>
+            </div>
+
+            <nav>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-link active" data-page="home" aria-label="Home">
+                            <i class="fas fa-home"></i> <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="apply" aria-label="Apply for Bus Pass">
+                            <i class="fas fa-file-alt"></i> <span>Apply Pass</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="track" aria-label="Track Application Status">
+                            <i class="fas fa-search"></i> <span>Track Status</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="renew" aria-label="Renew Bus Pass">
+                            <i class="fas fa-sync-alt"></i> <span>Renew Pass</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="pass" aria-label="View My Pass">
+                            <i class="fas fa-id-card"></i> <span>My Pass</span>
+                            <span id="notificationBadge" class="notification-badge hidden">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link login-btn" data-page="login" aria-label="Login">
+                            <i class="fas fa-sign-in-alt"></i> <span>Login</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <h2>Smart Bus Pass Application System</h2>
+                <p class="hero-subtitle">Erode District - Tamil Nadu State Transport Corporation</p>
+                <p>Apply for, renew, and manage your bus passes online with our convenient digital platform.</p>
+                <div class="hero-buttons mt-3">
+                    <button class="btn btn-primary btn-lg" data-page="apply" aria-label="Apply for Bus Pass">Apply Now</button>
+                    <button class="btn btn-secondary btn-lg" data-page="track" aria-label="Track Application Status">Track Status</button>
+                    <button class="btn btn-success btn-lg" data-page="renew" aria-label="Renew Bus Pass">Renew Pass</button>
+                    <button class="btn btn-info btn-lg" id="helpBtn" aria-label="Get Help">
+                        <i class="fas fa-question-circle"></i> Help
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>Who Can Apply?</h3>
+                <p>Eligible categories for bus pass benefits in Erode District</p>
+            </div>
+
+            <div class="eligibility-cards">
+                <div class="card eligibility-card">
+                    <div class="card-icon student">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Students</h4>
+                    <p>School and college students with valid ID cards</p>
+                    <ul class="eligibility-list mt-2">
+                        <li><i class="fas fa-check text-success"></i> 50% fare concession</li>
+                        <li><i class="fas fa-check text-success"></i> Monthly/Quarterly passes</li>
+                        <li><i class="fas fa-check text-success"></i> Valid for academic year</li>
+                    </ul>
+                </div>
+
+                <div class="card eligibility-card">
+                    <div class="card-icon worker">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h4>Workers</h4>
+                    <p>Daily commuters and working professionals</p>
+                    <ul class="eligibility-list mt-2">
+                        <li><i class="fas fa-check text-success"></i> Monthly unlimited travel</li>
+                        <li><i class="fas fa-check text-success"></i> Cost-effective option</li>
+                        <li><i class="fas fa-check text-success"></i> Auto-renewal available</li>
+                    </ul>
+                </div>
+
+                <div class="card eligibility-card">
+                    <div class="card-icon senior">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h4>Senior Citizens</h4>
+                    <p>Residents above 60 years eligible</p>
+                    <ul class="eligibility-list mt-2">
+                        <li><i class="fas fa-check text-success"></i> 60% fare concession</li>
+                        <li><i class="fas fa-check text-success"></i> Annual validity</li>
+                        <li><i class="fas fa-check text-success"></i> Priority processing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-header mt-3">
+                <h3>How to Apply in 4 Easy Steps</h3>
+            </div>
+
+            <div class="application-progress">
+                <div class="progress-step active">
+                    <div class="step-circle">1</div>
+                    <p>Register / Login</p>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-circle">2</div>
+                    <p>Fill Application</p>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-circle">3</div>
+                    <p>Make Payment</p>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-circle">4</div>
+                    <p>Receive Pass</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Register Page -->
+        <section id="login" class="page">
+            <div class="login-container">
+                <!-- Left Side - Branding & Info -->
+                <div class="login-left">
+                    <div class="brand-section">
+                        <div class="brand-logo">
+                            <i class="fas fa-bus fa-3x"></i>
+                            <h2>TNSTC Erode</h2>
+                        </div>
+                        <h1>Smart Bus Pass Portal</h1>
+                        <p class="tagline">Seamless Travel Across Erode District</p>
+                    </div>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Secure Access</h4>
+                                <p>Bank-level security for all your transactions</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <h4>Quick Processing</h4>
+                                <p>Instant pass approval and digital delivery</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <h4>Mobile Friendly</h4>
+                                <p>Access your pass anytime, anywhere</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock customer assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="login-stats">
+                        <div class="stat-item">
+                            <h3>50,000+</h3>
+                            <p>Happy Commuters</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>99.2%</h3>
+                            <p>Satisfaction Rate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Login Forms -->
+                <div class="login-right">
+                    <div class="form-switcher">
+                        <button class="form-switch-btn active" data-form="login">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <button class="form-switch-btn" data-form="register">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div id="loginFormContainer" class="form-container active">
+                        <div class="form-header">
+                            <h3><i class="fas fa-lock"></i> Welcome Back</h3>
+                            <p>Sign in to access your bus pass account</p>
+                        </div>
+                        
+                        <form id="loginForm" class="professional-form">
+                            <div class="form-group floating-label">
+                                <input type="email" id="loginEmail" required placeholder=" ">
+                                <label for="loginEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                                <div class="underline"></div>
+                            </div>
+                            
+                            <div class="form-group floating-label">
+                                <div class="password-wrapper">
+                                    <input type="password" id="loginPassword" required placeholder=" ">
+                                    <label for="loginPassword"><i class="fas fa-key"></i> Password</label>
+                                    <button type="button" class="password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <div class="underline"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="rememberMe">
+                                    <span class="checkmark"></span>
+                                    Remember me
+                                </label>
+                                <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot Password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block btn-submit">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                            
+                            <div class="form-footer">
+                                <p>Don't have an account? <a href="#" class="switch-form" data-form="register">Register here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Register Form -->
+                    <div id="registerFormContainer" class="form-container">
+                        <div class="form-header">
+                            <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                            <p>Join thousands of happy commuters</p>
+                        </div>
+                        
+                        <form id="registerForm" class="professional-form">
+                            <div class="form-row">
+                                <div class="form-group floating-label">
+                                    <input type="text" id="regName" required placeholder=" ">
+                                    <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+                                    <div class="underline"></div>
+                                </div>
+                                
+                                <div class="form-group floating-label">
+                                    <input type="tel" id="regMobile" required placeholder=" ">
+                                    <label for="regMobile"><i class="fas fa-phone"></i> Mobile Number</label>
+                                    <div class="underline"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group floating-label">
+                                <input type="email" id="regEmail" required placeholder=" ">
+                                <label for="regEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                                <div class="underline"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group floating-label">
+                                    <div class="password-wrapper">
+                                        <input type="password" id="regPassword" required placeholder=" ">
+                                        <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+                                        <button type="button" class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="underline"></div>
+                                    </div>
+                                    <div class="password-strength" id="passwordStrength">
+                                        <div class="strength-bar"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group floating-label">
+                                    <div class="password-wrapper">
+                                        <input type="password" id="regConfirmPassword" required placeholder=" ">
+                                        <label for="regConfirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                                        <button type="button" class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="underline"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group floating-label">
+                                <input type="text" id="regAadhaar" placeholder=" ">
+                                <label for="regAadhaar"><i class="fas fa-id-card"></i> Aadhaar Number (Optional)</label>
+                                <div class="underline"></div>
+                            </div>
+                            
+                            <div class="form-group terms-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="regTerms" required>
+                                    <span class="checkmark"></span>
+                                    I agree to the <a href="#" class="terms-link" id="termsLink">Terms & Conditions</a> and <a href="#" class="terms-link" id="privacyLink">Privacy Policy</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block btn-submit">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                            
+                            <div class="form-footer">
+                                <p>Already have an account? <a href="#" class="switch-form" data-form="login">Login here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Staff Login Button -->
+                    <div class="staff-login-section">
+                        <p class="text-center">TNSTC Employee?</p>
+                        <button class="btn btn-outline btn-block" id="staffLoginBtn">
+                            <i class="fas fa-user-tie"></i> Staff Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply Pass Page -->
+        <section id="apply" class="page">
+            <div class="section-header">
+                <h3>Apply for Bus Pass</h3>
+                <p>Fill the form below to apply for a new bus pass</p>
+            </div>
+
+            <div class="application-progress">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <p>Personal Details</p>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <p>Pass Details</p>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <p>Payment</p>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <p>Confirmation</p>
+                </div>
+            </div>
+
+            <form id="passApplicationForm">
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" data-step="1">
+                    <div class="card">
+                        <h4><i class="fas fa-user"></i> Personal Information</h4>
+
+                        <div class="document-upload" id="photoUpload">
+                            <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                            <h5>Upload Passport Size Photo</h5>
+                            <p class="text-muted">JPG or PNG, max 2MB</p>
+                            <input type="file" id="photoFile" accept="image/*" class="hidden" />
+                            <div class="uploaded-files" id="uploadedPhoto"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appName">Full Name *</label>
+                                <input type="text" id="appName" required placeholder="Enter your full name" />
+                                <div class="error-message" id="appNameError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appDob">Date of Birth *</label>
+                                <input type="date" id="appDob" required />
+                                <div class="error-message" id="appDobError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appGender">Gender *</label>
+                                <select id="appGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div class="error-message" id="appGenderError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appMobile">Mobile Number *</label>
+                                <input type="tel" id="appMobile" required placeholder="Enter 10-digit mobile number" />
+                                <div class="error-message" id="appMobileError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appEmail">Email Address *</label>
+                            <input type="email" id="appEmail" required placeholder="Enter your email address" />
+                            <div class="error-message" id="appEmailError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appAddress">Full Address *</label>
+                            <textarea id="appAddress" rows="3" required placeholder="Enter your complete address"></textarea>
+                            <div class="error-message" id="appAddressError"></div>
+                        </div>
+
+                        <div class="document-upload" id="idUpload">
+                            <i class="fas fa-file-upload fa-3x mb-3"></i>
+                            <h5>Upload ID Proof</h5>
+                            <p class="text-muted">Aadhaar Card, Student ID, or Senior Citizen Certificate</p>
+                            <input type="file" id="idFile" accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
+                            <div class="uploaded-files" id="uploadedId"></div>
+                        </div>
+
+                        <div class="captcha-container">
+                            <div class="captcha-code" id="applyCaptcha"></div>
+                            <button type="button" class="btn btn-outline btn-sm" id="refreshApplyCaptcha">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                            <input type="text" id="applyCaptchaInput" placeholder="Enter CAPTCHA" class="form-control" />
+                        </div>
+                        <div class="error-message" id="applyCaptchaError"></div>
+
+                        <div class="form-actions text-right mt-3">
+                            <button type="button" class="btn btn-primary next-step" data-next="2">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Pass Details -->
+                <div class="form-step" data-step="2">
+                    <div class="card">
+                        <h4><i class="fas fa-id-card"></i> Pass Details</h4>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appPassType">Pass Type *</label>
+                                <select id="appPassType" required>
+                                    <option value="">Select Pass Type</option>
+                                    <option value="Student">Student Pass</option>
+                                    <option value="Monthly">Monthly Commuter Pass</option>
+                                    <option value="Senior Citizen">Senior Citizen Pass</option>
+                                    <option value="Quarterly">Quarterly Pass</option>
+                                    <option value="Annual">Annual Pass</option>
+                                </select>
+                                <div class="error-message" id="appPassTypeError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appValidity">Validity Period *</label>
+                                <select id="appValidity" required>
+                                    <option value="">Select Validity</option>
+                                    <option value="30">1 Month</option>
+                                    <option value="90">3 Months</option>
+                                    <option value="180">6 Months</option>
+                                    <option value="365">1 Year</option>
+                                </select>
+                                <div class="error-message" id="appValidityError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appFromRoute">From (Origin) *</label>
+                                <select id="appFromRoute" required>
+                                    <option value="">Select Origin</option>
+                                    <option value="Erode">Erode</option>
+                                    <option value="Perundurai">Perundurai</option>
+                                    <option value="Bhavani">Bhavani</option>
+                                    <option value="Gobichettipalayam">Gobichettipalayam</option>
+                                    <option value="Sathyamangalam">Sathyamangalam</option>
+                                    <option value="Chennimalai">Chennimalai</option>
+                                </select>
+                                <div class="error-message" id="appFromRouteError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appToRoute">To (Destination) *</label>
+                                <select id="appToRoute" required>
+                                    <option value="">Select Destination</option>
+                                    <option value="Erode">Erode</option>
+                                    <option value="Perundurai">Perundurai</option>
+                                    <option value="Bhavani">Bhavani</option>
+                                    <option value="Gobichettipalayam">Gobichettipalayam</option>
+                                    <option value="Sathyamangalam">Sathyamangalam</option>
+                                    <option value="Chennimalai">Chennimalai</option>
+                                </select>
+                                <div class="error-message" id="appToRouteError"></div>
+                            </div>
+                        </div>
+
+                        <div class="fare-preview card mt-2">
+                            <h5>Estimated Fare: <span id="fareAmount">₹0</span></h5>
+                            <p class="text-muted">Final amount calculated based on pass type and validity</p>
+                            <div class="fare-breakdown">
+                                <div class="detail-row">
+                                    <span>Base Fare:</span>
+                                    <span id="baseFare">₹0</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Validity:</span>
+                                    <span id="validityPeriod">0 months</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Concession:</span>
+                                    <span id="concessionAmount">₹0</span>
+                                </div>
+                                <div class="detail-row">
+                                    <strong>Total Amount:</strong>
+                                    <strong id="totalFare">₹0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions text-right">
+                            <button type="button" class="btn btn-outline prev-step" data-prev="1">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary next-step" data-next="3">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div class="form-step" data-step="3">
+                    <div class="card">
+                        <h4><i class="fas fa-credit-card"></i> Review & Payment</h4>
+
+                        <div class="review-section card mt-2">
+                            <h5>Application Summary</h5>
+                            <div class="review-details">
+                                <div class="review-row">
+                                    <span>Application ID:</span>
+                                    <strong id="reviewAppId">TNSTC-001</strong>
+                                </div>
+                                <div class="review-row">
+                                    <span>Applicant Name:</span>
+                                    <span id="reviewName">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span>Pass Type:</span>
+                                    <span id="reviewPassType">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span>Route:</span>
+                                    <span id="reviewRoute">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span>Validity:</span>
+                                    <span id="reviewValidity">-</span>
+                                </div>
+                                <div class="review-row">
+                                    <span>Total Amount:</span>
+                                    <strong id="reviewAmount">₹0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="razorpay-container mt-3">
+                            <h5><i class="fas fa-wallet"></i> Choose Payment Method</h5>
+
+                            <div class="payment-methods">
+                                <div class="payment-method active" data-method="card">
+                                    <i class="fas fa-credit-card fa-2x"></i>
+                                    <p>Credit/Debit Card</p>
+                                </div>
+                                <div class="payment-method" data-method="netbanking">
+                                    <i class="fas fa-university fa-2x"></i>
+                                    <p>Net Banking</p>
+                                </div>
+                                <div class="payment-method" data-method="upi">
+                                    <i class="fas fa-mobile-alt fa-2x"></i>
+                                    <p>UPI</p>
+                                </div>
+                                <div class="payment-method" data-method="wallet">
+                                    <i class="fas fa-wallet fa-2x"></i>
+                                    <p>Wallets</p>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-success btn-block mt-3" id="processPaymentBtn">
+                                <i class="fas fa-lock"></i> Pay Now (₹<span id="paymentAmount">0</span>)
+                            </button>
+
+                            <div class="terms-section mt-3">
+                                <label>
+                                    <input type="checkbox" id="agreeTerms" required />
+                                    I agree to the <a href="#" id="termsLink2">Terms & Conditions</a>
+                                </label>
+                                <div class="error-message" id="termsError"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions text-center mt-3">
+                            <button type="button" class="btn btn-outline prev-step" data-prev="2">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="form-step" data-step="4">
+                    <div class="payment-success">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Payment Successful!</h3>
+                        <p class="text-muted">Your bus pass application has been submitted successfully</p>
+
+                        <div class="application-details-card mt-3">
+                            <h4><i class="fas fa-file-alt"></i> Application Details</h4>
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <label>Application ID</label>
+                                    <p id="finalAppId">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Applicant Name</label>
+                                    <p id="finalName">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Pass Type</label>
+                                    <p id="finalPassType">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Route</label>
+                                    <p id="finalRoute">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Validity</label>
+                                    <p id="finalValidity">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Amount Paid</label>
+                                    <p id="finalAmount">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Payment Status</label>
+                                    <p><span class="status-badge approved">Paid</span></p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Application Status</label>
+                                    <p><span class="status-badge pending">Under Review</span></p>
+                                </div>
+                            </div>
+
+                            <div class="tracking-info mt-3">
+                                <h5><i class="fas fa-clock"></i> Next Steps</h5>
+                                <ul>
+                                    <li>Your application is under review by TNSTC officials</li>
+                                    <li>You will receive approval notification within 3-5 working days</li>
+                                    <li>Track your application status using the Application ID</li>
+                                    <li>Digital pass will be available in "My Pass" section after approval</li>
+                                </ul>
+                            </div>
+
+                            <div class="form-actions text-center mt-3">
+                                <button type="button" class="btn btn-primary" id="trackThisAppBtn">
+                                    <i class="fas fa-search"></i> Track This Application
+                                </button>
+                                <button type="button" class="btn btn-success" id="newApplicationBtn">
+                                    <i class="fas fa-plus"></i> Apply for Another Pass
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Track Status Page -->
+        <section id="track" class="page">
+            <div class="section-header">
+                <h3><i class="fas fa-search"></i> Track Application Status</h3>
+                <p>Check the status of your bus pass application</p>
+            </div>
+
+            <div class="card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="trackAppId"><i class="fas fa-hashtag"></i> Application ID</label>
+                        <input type="text" id="trackAppId" placeholder="Enter application ID (e.g., TNSTC-001)" class="form-control" />
+                        <div class="error-message" id="trackAppIdError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trackMobile"><i class="fas fa-phone"></i> Mobile Number</label>
+                        <input type="tel" id="trackMobile" placeholder="Enter registered mobile number" class="form-control" />
+                        <div class="error-message" id="trackMobileError"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary btn-lg" id="trackBtn">
+                        <i class="fas fa-search"></i> Track Status
+                    </button>
+                </div>
+
+                <div id="trackingResult" class="hidden mt-4">
+                    <div class="tracking-result">
+                        <div class="status-header d-flex justify-content-between align-items-center">
+                            <h4><i class="fas fa-file-alt"></i> Application Status</h4>
+                            <span class="status-badge" id="statusBadge">Pending</span>
+                        </div>
+
+                        <div class="application-details mt-3">
+                            <div class="detail-row">
+                                <span><i class="fas fa-hashtag"></i> Application ID:</span>
+                                <strong id="resultAppId">-</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span><i class="fas fa-user"></i> Applicant Name:</span>
+                                <span id="resultName">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span><i class="fas fa-id-card"></i> Pass Type:</span>
+                                <span id="resultPassType">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span><i class="fas fa-route"></i> Route:</span>
+                                <span id="resultRoute">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span><i class="fas fa-calendar-plus"></i> Applied Date:</span>
+                                <span id="resultAppliedDate">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span><i class="fas fa-clock"></i> Last Updated:</span>
+                                <span id="resultUpdatedDate">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span><i class="fas fa-wallet"></i> Payment Status:</span>
+                                <span id="resultPaymentStatus">-</span>
+                            </div>
+                        </div>
+
+                        <div class="status-timeline mt-4">
+                            <h5><i class="fas fa-history"></i> Status Timeline</h5>
+                            <div class="timeline-step completed">
+                                <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+                                <p>Application Submitted</p>
+                                <small id="step1Date">-</small>
+                            </div>
+                            <div class="timeline-step active">
+                                <div class="step-icon"><i class="fas fa-clock"></i></div>
+                                <p>Under Review</p>
+                                <small id="step2Date">-</small>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-icon"><i class="fas fa-id-card"></i></div>
+                                <p>Pass Generated</p>
+                                <small id="step3Date">-</small>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-icon"><i class="fas fa-bus"></i></div>
+                                <p>Ready to Use</p>
+                                <small id="step4Date">-</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions text-center mt-4">
+                            <button class="btn btn-primary" id="refreshStatusBtn">
+                                <i class="fas fa-redo"></i> Refresh Status
+                            </button>
+                            <button class="btn btn-outline" id="contactSupportBtn">
+                                <i class="fas fa-headset"></i> Contact Support
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="noAppFound" class="hidden mt-4 text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                            <h5>No Application Found</h5>
+                            <p class="text-muted">We couldn't find an application with the provided details.</p>
+                            <button class="btn btn-primary" data-page="apply">
+                                <i class="fas fa-plus"></i> Apply for New Pass
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <h5><i class="fas fa-list"></i> Status Legend</h5>
+                <div class="status-legend mt-2">
+                    <div class="legend-item">
+                        <span class="status-badge pending">Pending</span>
+                        <p>Application received, under review</p>
+                    </div>
+                    <div class="legend-item">
+                        <span class="status-badge approved">Approved</span>
+                        <p>Application approved, pass generated</p>
+                    </div>
+                    <div class="legend-item">
+                        <span class="status-badge rejected">Rejected</span>
+                        <p>Application rejected, check reason</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Renew Pass Page -->
+        <section id="renew" class="page">
+            <div class="section-header">
+                <h3><i class="fas fa-sync-alt"></i> Renew Bus Pass</h3>
+                <p>Renew your existing bus pass before it expires</p>
+            </div>
+
+            <div class="renew-container">
+                <!-- Step 1: Find Pass -->
+                <div class="card mb-4" id="renewStep1">
+                    <h4><i class="fas fa-search"></i> Step 1: Find Your Pass</h4>
+                    <p class="text-muted">Enter your pass details to check renewal eligibility</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="renewPassNumber"><i class="fas fa-hashtag"></i> Pass Number</label>
+                            <input type="text" id="renewPassNumber" placeholder="Enter pass number (e.g., TNSTC-ER-2024-001)" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label for="renewMobileNumber"><i class="fas fa-phone"></i> Mobile Number</label>
+                            <input type="tel" id="renewMobileNumber" placeholder="Enter registered mobile number" class="form-control" />
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button class="btn btn-primary btn-lg" id="findPassBtn">
+                            <i class="fas fa-search"></i> Find Pass
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Pass Details & Renewal Options -->
+                <div id="renewStep2" class="hidden">
+                    <div class="card mb-4">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0"><i class="fas fa-id-card"></i> Pass Details</h4>
+                            <span class="status-badge" id="renewPassStatus">Active</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-hashtag"></i> Pass Number</label>
+                                        <p id="renewDisplayPassNumber" class="font-weight-bold">-</p>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-user"></i> Holder Name</label>
+                                        <p id="renewDisplayName">-</p>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-bus"></i> Pass Type</label>
+                                        <p id="renewDisplayType">-</p>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-route"></i> Route</label>
+                                        <p id="renewDisplayRoute">-</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-calendar-plus"></i> Issued Date</label>
+                                        <p id="renewDisplayIssueDate">-</p>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-calendar-times"></i> Expiry Date</label>
+                                        <p id="renewDisplayExpiryDate" class="font-weight-bold">-</p>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label><i class="fas fa-clock"></i> Days Remaining</label>
+                                        <p id="renewDisplayDaysRemaining" class="text-danger font-weight-bold">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Renewal Options -->
+                    <div class="card mb-4">
+                        <h4><i class="fas fa-sync-alt"></i> Step 2: Choose Renewal Option</h4>
+                        <p class="text-muted">Select your preferred renewal period</p>
+                        
+                        <div class="renewal-options-grid">
+                            <div class="renewal-option-card" data-period="30">
+                                <div class="option-header">
+                                    <h5><i class="fas fa-calendar-day"></i> 1 Month</h5>
+                                    <div class="option-price">₹900</div>
+                                </div>
+                                <div class="option-features">
+                                    <p><i class="fas fa-check text-success"></i> Valid for 30 days</p>
+                                    <p><i class="fas fa-check text-success"></i> Regular renewal</p>
+                                </div>
+                                <button class="btn btn-outline btn-block select-renewal-btn">Select 1 Month</button>
+                            </div>
+                            
+                            <div class="renewal-option-card popular" data-period="90">
+                                <div class="popular-badge">RECOMMENDED</div>
+                                <div class="option-header">
+                                    <h5><i class="fas fa-calendar-alt"></i> 3 Months</h5>
+                                    <div class="option-price">₹2,500</div>
+                                </div>
+                                <div class="option-features">
+                                    <p><i class="fas fa-check text-success"></i> Valid for 90 days</p>
+                                    <p><i class="fas fa-check text-success"></i> Best value for money</p>
+                                </div>
+                                <button class="btn btn-primary btn-block select-renewal-btn">Select 3 Months</button>
+                            </div>
+                            
+                            <div class="renewal-option-card" data-period="180">
+                                <div class="option-header">
+                                    <h5><i class="fas fa-calendar-check"></i> 6 Months</h5>
+                                    <div class="option-price">₹4,800</div>
+                                </div>
+                                <div class="option-features">
+                                    <p><i class="fas fa-check text-success"></i> Valid for 180 days</p>
+                                    <p><i class="fas fa-check text-success"></i> Maximum savings</p>
+                                </div>
+                                <button class="btn btn-outline btn-block select-renewal-btn">Select 6 Months</button>
+                            </div>
+                        </div>
+                        
+                        <div class="renewal-summary-card mt-4">
+                            <h5><i class="fas fa-receipt"></i> Renewal Summary</h5>
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Selected Period:</span>
+                                    <strong id="summaryPeriod">-</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Renewal Amount:</span>
+                                    <strong id="summaryAmount">₹0</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Current Expiry:</span>
+                                    <span id="summaryCurrentExpiry">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>New Expiry Date:</span>
+                                    <strong id="summaryNewExpiry" class="text-success">-</strong>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total Payable:</span>
+                                    <strong id="summaryTotal">₹0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment -->
+                    <div id="renewStep3" class="hidden">
+                        <div class="card">
+                            <h4><i class="fas fa-credit-card"></i> Step 3: Payment</h4>
+                            
+                            <div class="payment-options-renewal">
+                                <div class="payment-method-renewal active" data-method="card">
+                                    <i class="fas fa-credit-card fa-2x"></i>
+                                    <p>Card</p>
+                                </div>
+                                <div class="payment-method-renewal" data-method="upi">
+                                    <i class="fas fa-mobile-alt fa-2x"></i>
+                                    <p>UPI</p>
+                                </div>
+                                <div class="payment-method-renewal" data-method="netbanking">
+                                    <i class="fas fa-university fa-2x"></i>
+                                    <p>Net Banking</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button class="btn btn-success btn-lg" id="processRenewalPayment">
+                                    <i class="fas fa-lock"></i> Pay Now - <span id="paymentTotalAmount">₹0</span>
+                                </button>
+                                <button class="btn btn-outline btn-lg" id="goBackToOptions">
+                                    <i class="fas fa-arrow-left"></i> Change Options
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Renewal Success -->
+                    <div id="renewStep4" class="hidden">
+                        <div class="card text-center">
+                            <div class="success-icon-renewal">
+                                <i class="fas fa-check-circle fa-4x"></i>
+                            </div>
+                            <h3 class="text-success">Renewal Successful!</h3>
+                            <p class="text-muted">Your bus pass has been renewed successfully</p>
+                            
+                            <div class="renewal-details-card mt-4">
+                                <div class="detail-item">
+                                    <label>Pass Number</label>
+                                    <p id="successPassNumber" class="font-weight-bold">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Renewed For</label>
+                                    <p id="successRenewalPeriod">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Amount Paid</label>
+                                    <p id="successAmount">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>New Expiry Date</label>
+                                    <p id="successNewExpiry" class="font-weight-bold text-success">-</p>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Transaction ID</label>
+                                    <p id="successTransactionId">-</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button class="btn btn-primary" id="downloadRenewedPass">
+                                    <i class="fas fa-download"></i> Download Renewed Pass
+                                </button>
+                                <button class="btn btn-success" id="viewMyPass">
+                                    <i class="fas fa-id-card"></i> View in My Pass
+                                </button>
+                                <button class="btn btn-outline" id="newRenewalBtn">
+                                    <i class="fas fa-sync-alt"></i> Renew Another Pass
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Pass Page -->
+        <section id="pass" class="page">
+            <div class="section-header">
+                <h3>My Bus Pass</h3>
+                <p>View and manage your digital bus pass</p>
+            </div>
+
+            <div id="noPassState" class="card pass-empty-state hidden">
+                <div class="pass-empty-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h4>No Bus Pass Created Yet</h4>
+                <p>Your pass will appear here after your application is approved and a pass is generated.</p>
+                <button class="btn btn-primary" data-page="apply">
+                    <i class="fas fa-file-alt"></i> Apply for Pass
+                </button>
+            </div>
+
+            <!-- Active Pass Card -->
+            <div id="activePass" class="pass-card">
+                <div class="pass-header">
+                    <div class="pass-logo">
+                        <i class="fas fa-bus"></i>
+                        <div>
+                            <h4>Erode Smart Bus Pass</h4>
+                            <p>Erode District - TNSTC</p>
+                        </div>
+                    </div>
+                    <span class="status-badge active" id="passStatusBadge">Active</span>
+                </div>
+
+                <div class="pass-body">
+                    <div class="pass-photo">
+                        <div class="photo-placeholder" id="passPhotoPlaceholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="pass-details">
+                        <div class="detail-group">
+                            <label>Pass Number</label>
+                            <p id="passNumber">-</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Name</label>
+                            <p id="passUserName">-</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Pass Type</label>
+                            <p id="passType">-</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Route</label>
+                            <p id="passRoute">-</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Validity</label>
+                            <p id="passValidity">-</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Issued Date</label>
+                            <p id="passIssued">-</p>
+                        </div>
+                        <div class="detail-group">
+                            <label>QR Code</label>
+                            <div id="passQRCode" class="qr-placeholder" style="width: 100px; height: 100px">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pass-footer text-center p-3">
+                    <button class="btn btn-primary" id="downloadPdfBtn">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button class="btn btn-success" id="renewFromPassBtn">
+                        <i class="fas fa-sync-alt"></i> Renew Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pass History -->
+            <div class="card mt-3" id="passHistory">
+                <h4><i class="fas fa-history"></i> Pass History</h4>
+                <div class="table-responsive">
+                    <table class="applications-table">
+                        <thead>
+                            <tr>
+                                <th>Pass No.</th>
+                                <th>Type</th>
+                                <th>Issued Date</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="passHistoryTable">
+                            <!-- History will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staff Dashboard Page -->
+        <section id="staffDashboardPage" class="page">
+            <div class="staff-dashboard">
+                <div class="staff-header">
+                    <h3><i class="fas fa-user-tie"></i> TNSTC Staff Dashboard</h3>
+                    <p id="staffWelcomeText">Welcome, Staff</p>
+                    <button type="button" class="btn btn-danger btn-sm" id="staffLogoutBtn" onclick="AppState.staffLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="staff-stats">
+                    <div class="stat-card">
+                        <h4 id="staffTotalApplications">0</h4>
+                        <p>Total Applications</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="staffPendingApplications">0</h4>
+                        <p>Pending Review</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="staffApprovedApplications">0</h4>
+                        <p>Approved</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="staffActivePasses">0</h4>
+                        <p>Active Passes</p>
+                    </div>
+                </div>
+
+                <div class="staff-actions">
+                    <h4><i class="fas fa-tasks"></i> Quick Actions</h4>
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-primary" id="reviewApplicationsBtn" onclick="AppState.showApplicationsReview()">
+                            <i class="fas fa-file-alt"></i> Review Applications
+                        </button>
+                        <button type="button" class="btn btn-success" id="generatePassesBtn" onclick="AppState.showPassGeneration()">
+                            <i class="fas fa-id-card"></i> Generate Passes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-applications">
+                    <h4><i class="fas fa-history"></i> Recent Applications</h4>
+                    <div class="table-responsive">
+                        <table class="applications-table">
+                            <thead>
+                                <tr>
+                                    <th>App ID</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffRecentApplicationsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-bus"></i> TNSTC Erode</h4>
+                <p>Tamil Nadu State Transport Corporation<br />Erode Division, Brough Road<br />Erode - 638001</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Information</h4>
+                <p><i class="fas fa-phone"></i> Helpline: 0424-2222222</p>
+                <p><i class="fas fa-envelope"></i> Email: tnstc.erode@tn.gov.in</p>
+                <p><i class="fas fa-clock"></i> Office Hours: 9 AM - 6 PM</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="apply">Apply Pass</a></li>
+                    <li><a href="#" data-page="track">Track Status</a></li>
+                    <li><a href="#" data-page="renew">Renew Pass</a></li>
+                    <li><a href="#" data-page="pass">My Pass</a></li>
+                    <li><a href="#" id="helpLink">Help & Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Erode Smart Bus Pass System - Erode District</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-question-circle"></i> Help & Support</h3>
+            <div class="help-sections">
+                <div class="help-section">
+                    <h4>How to Apply</h4>
+                    <ol>
+                        <li>Register/Login to your account</li>
+                        <li>Fill the application form with correct details</li>
+                        <li>Upload required documents (Photo & ID Proof)</li>
+                        <li>Review your application and make payment</li>
+                        <li>Track your application status</li>
+                    </ol>
+                </div>
+                <div class="help-section">
+                    <h4>Required Documents</h4>
+                    <ul>
+                        <li>Passport size photo (JPG/PNG, max 2MB)</li>
+                        <li>ID Proof (Aadhaar Card, Student ID, Senior Citizen Certificate)</li>
+                        <li>Address Proof (Aadhaar Card or Utility Bill)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary" id="closeHelpModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-file-contract"></i> Terms & Conditions</h3>
+            <div class="terms-content">
+                <h5>1. Eligibility</h5>
+                <p>Applicants must be residents of Erode District and meet the eligibility criteria for their chosen pass type.</p>
+
+                <h5>2. Document Verification</h5>
+                <p>All documents submitted will be verified by TNSTC officials. Fake documents will lead to application rejection.</p>
+
+                <h5>3. Pass Validity</h5>
+                <p>Passes are valid only for the specified period and routes.</p>
+
+                <h5>4. Refund Policy</h5>
+                <p>Refunds are only available for rejected applications.</p>
+
+                <h5>5. Privacy Policy</h5>
+                <p>Your personal information is protected under the Tamil Nadu Data Protection Act.</p>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary" id="closeTermsModal">I Agree</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-shield-alt"></i> Privacy Policy</h3>
+            <div class="terms-content">
+                <h5>1. Data Collection</h5>
+                <p>We collect personal information for bus pass issuance and verification purposes only.</p>
+
+                <h5>2. Data Usage</h5>
+                <p>Your data is used solely for TNSTC bus pass services and will not be shared with third parties.</p>
+
+                <h5>3. Data Security</h5>
+                <p>All personal information is encrypted and stored securely.</p>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary" id="closePrivacyModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-key"></i> Reset Password</h3>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" required placeholder="Enter your registered email" />
+                </div>
+                
+                <div class="captcha-container mt-3">
+                    <div class="captcha-code" id="resetCaptcha"></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="refreshResetCaptcha">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <input type="text" id="resetCaptchaInput" placeholder="Enter CAPTCHA" class="form-control" />
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block mt-3">
+                    <i class="fas fa-paper-plane"></i> Send Reset Link
+                </button>
+            </form>
+            <div class="text-center mt-3">
+                <button class="btn btn-outline" id="closeForgotPasswordModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Login Modal -->
+    <div id="staffLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="staff-login-header">
+                <i class="fas fa-user-tie fa-3x"></i>
+                <h3>TNSTC Staff Portal</h3>
+                <p>Authorized access for TNSTC employees only</p>
+            </div>
+            
+            <form id="staffLoginForm">
+                <div class="form-group">
+                    <label for="staffId"><i class="fas fa-id-badge"></i> Staff ID</label>
+                    <input type="text" id="staffId" required placeholder="Enter your staff ID" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="staffPassword"><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="staffPassword" required placeholder="Enter your password" />
+                        <button type="button" class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staffDepartment"><i class="fas fa-building"></i> Department</label>
+                    <select id="staffDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="administration">Administration</option>
+                        <option value="verification">Document Verification</option>
+                        <option value="finance">Finance & Accounts</option>
+                        <option value="customer_service">Customer Service</option>
+                    </select>
+                </div>
+                
+                <div class="captcha-container">
+                    <div class="captcha-code" id="staffCaptcha"></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="refreshStaffCaptcha">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <input type="text" id="staffCaptchaInput" placeholder="Enter CAPTCHA" class="form-control" />
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Sign In to Staff Portal
+                </button>
+            </form>
+            
+            <div class="text-center mt-3">
+                <button class="btn btn-outline" id="closeStaffModal">Back to User Portal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="notifications-panel">
+        <div class="card-header">
+            <h5><i class="fas fa-bell"></i> Notifications</h5>
+        </div>
+        <div id="notificationsList"></div>
+        <div class="card-footer text-center">
+            <button class="btn btn-sm btn-outline" id="markAllRead">Mark All Read</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p style="color: white; margin-top: 20px">Processing...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        if (!window.supabase) {
+            document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>');
+        }
+    </script>
+    <script src="supabase-config.js?v=20260306b"></script>
+    <script>
+        window.__SUPABASE_CONFIG__ = window.__SUPABASE_CONFIG__ || {
+            url: "https://eqzypidhduuduhkwdpni.supabase.co",
+            anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxenlwaWRoZHV1ZHVoa3dkcG5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyNjE1MjcsImV4cCI6MjA4NzgzNzUyN30.oTQxGzu30ikKuVYV5ar71nKhYhSnHWkdwA9tEgxK3Zk"
+        };
+
+        window.__RAZORPAY_CONFIG__ = window.__RAZORPAY_CONFIG__ || {
+            keyId: "",
+            companyName: "Erode Smart Bus Pass System",
+            themeColor: "#003366"
+        };
+    </script>
+    <script src="script.js?v=20260306g"></script>
+</body>
+</html>
